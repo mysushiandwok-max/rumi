@@ -1,17 +1,15 @@
 // Contenido de las páginas legales de la tienda (marco colombiano).
-// Los datos entre [corchetes] de LEGAL_ENTITY deben completarse antes de publicar.
+// Pendiente: agregar razón social (nombre del titular) y dirección física (Ley 1480 de 2011, art. 50).
 
 export const LEGAL_ENTITY = {
   brand: "Rumí",
-  legalName: "[Razón social o nombre del titular]",
-  nit: "[NIT o cédula con dígito de verificación]",
-  address: "[Dirección física], Bogotá D.C., Colombia",
+  nit: "1140428599-7",
+  address: "Bogotá D.C., Colombia",
+  phone: "+57 322 341 6207",
   email: "contacto@rumiskincare.com",
-  phone: "+57 300 123 4567",
-  hours: "lunes a viernes de 8:00 a. m. a 6:00 p. m. y sábados de 9:00 a. m. a 1:00 p. m.",
 };
 
-export const LEGAL_UPDATED = "24 de septiembre de 2026";
+export const LEGAL_UPDATED = "7 de diciembre de 2026";
 
 // Un bloque es un párrafo (string) o una lista de viñetas (string[]).
 export type LegalBlock = string | string[];
@@ -19,7 +17,7 @@ export type LegalSection = { title: string; blocks: LegalBlock[] };
 export type LegalPage = { slug: string; title: string; summary: string; sections: LegalSection[] };
 
 const E = LEGAL_ENTITY;
-const CONTACT = `el correo ${E.email}, el teléfono/WhatsApp ${E.phone} o la dirección ${E.address}`;
+const CONTACT = `el correo ${E.email} o el WhatsApp ${E.phone}`;
 
 export const LEGAL_PAGES: LegalPage[] = [
   {
@@ -30,7 +28,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         title: "1. Quiénes somos",
         blocks: [
-          `Este sitio web es operado por ${E.legalName}, identificado con NIT ${E.nit}, con domicilio en ${E.address} (en adelante, “${E.brand}”). Puedes contactarnos a través de ${CONTACT}, en horario de ${E.hours}.`,
+          `Este sitio web es operado por ${E.brand}, identificado con NIT ${E.nit}, con domicilio en ${E.address} (en adelante, “${E.brand}”). Puedes contactarnos a través de ${CONTACT}.`,
           `Al navegar o comprar en este sitio aceptas estos términos y condiciones, que se rigen por la ley colombiana, en especial la Ley 1480 de 2011 (Estatuto del Consumidor), la Ley 527 de 1999 (comercio electrónico) y el Decreto 1074 de 2015.`,
         ],
       },
@@ -122,7 +120,7 @@ export const LEGAL_PAGES: LegalPage[] = [
       {
         title: "1. Responsable del tratamiento",
         blocks: [
-          `${E.legalName}, NIT ${E.nit}, con domicilio en ${E.address}, correo ${E.email} y teléfono ${E.phone}, es responsable del tratamiento de los datos personales recolectados a través de este sitio web y de nuestros canales de atención.`,
+          `${E.brand}, NIT ${E.nit}, con domicilio en ${E.address}, correo ${E.email} y teléfono ${E.phone}, es responsable del tratamiento de los datos personales recolectados a través de este sitio web y de nuestros canales de atención.`,
           "Esta política se expide en cumplimiento de la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y demás normas que las modifiquen o complementen.",
         ],
       },

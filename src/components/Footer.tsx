@@ -77,8 +77,10 @@ export function Footer() {
             <li className="flex items-center gap-2">
               <MailIcon className="h-4 w-4 shrink-0 text-blush-400" /> contacto@rumiskincare.com
             </li>
-            <li className="flex items-center gap-2">
-              <PhoneIcon className="h-4 w-4 shrink-0 text-blush-400" /> +57 300 123 4567
+            <li>
+              <a href="https://wa.me/573223416207" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-blush-600">
+                <PhoneIcon className="h-4 w-4 shrink-0 text-blush-400" /> +57 322 341 6207
+              </a>
             </li>
             <li className="flex items-center gap-2">
               <MapPinIcon className="h-4 w-4 shrink-0 text-blush-400" /> Bogotá, Colombia

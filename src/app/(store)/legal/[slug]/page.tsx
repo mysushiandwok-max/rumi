@@ -115,7 +115,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             <p className="font-display text-base font-bold text-ink">¿Tienes dudas?</p>
             <p className="mt-2">
               Escríbenos a <a href={`mailto:${LEGAL_ENTITY.email}`} className="font-semibold text-blush-600 hover:underline">{LEGAL_ENTITY.email}</a>{" "}
-              o al WhatsApp {LEGAL_ENTITY.phone}, {LEGAL_ENTITY.hours}.
+              o al WhatsApp {LEGAL_ENTITY.phone}.
             </p>
             <p className="mt-2">
               Autoridad de protección al consumidor:{" "}
