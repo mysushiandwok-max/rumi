@@ -27,6 +27,7 @@ type CartContextValue = {
   subtotal: number;
   isReady: boolean;
   getProduct: (productSlug: string) => Product | undefined;
+  products: Product[];
   isOpen: boolean;
   // origin (coordenadas de pantalla): el drawer se abre como un círculo que crece desde ahí en vez de deslizarse.
   openCart: (origin?: { x: number; y: number }) => void;
@@ -79,6 +80,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const getProduct = useCallback((productSlug: string) => catalog.get(productSlug), [catalog]);
+  const products = useMemo(() => [...catalog.values()], [catalog]);
 
   useEffect(() => {
     if (!isReady) return;
@@ -166,6 +168,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       isReady,
       getProduct,
+      products,
       isOpen,
       openCart,
       closeCart,
@@ -185,6 +188,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       isReady,
       getProduct,
+      products,
       isOpen,
       openCart,
       closeCart,

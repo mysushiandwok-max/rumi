@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { CartDrawer } from "@/components/CartDrawer";
+import { MobileSearch } from "@/components/MobileSearch";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ProductArt } from "@/components/illustrations/ProductArt";
 import { formatCOP } from "@/lib/format";
@@ -507,6 +508,8 @@ export function Header({ megaMenu }: { megaMenu: MegaMenuData }) {
           <CartDrawer />
         </div>
       </div>
+
+      <MobileSearch />
 
       <div
         className={`overflow-hidden border-t border-border/70 transition-[max-height,opacity] duration-300 ease-out-strong ${

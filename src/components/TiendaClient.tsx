@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProductGrid } from "@/components/ProductGrid";
 import { ChevronDownIcon, CloseIcon } from "@/components/icons";
+import { searchProducts } from "@/lib/search";
 import type { Brand, Category, Product } from "@/lib/types";
 
 type SortKey = "relevancia" | "precio-asc" | "precio-desc" | "rating";
@@ -34,14 +35,10 @@ function TiendaContent({
   const [sort, setSort] = useState<SortKey>("relevancia");
 
   const filtered = useMemo(() => {
-    let list = products.filter((product) => {
-      const matchesQuery =
-        !query ||
-        product.name.toLowerCase().includes(query) ||
-        product.shortDescription.toLowerCase().includes(query);
+    let list = searchProducts(products, query).filter((product) => {
       const matchesCategory = category === "todas" || product.categorySlug === category;
       const matchesBrand = brand === "todas" || product.brandSlug === brand;
-      return matchesQuery && matchesCategory && matchesBrand;
+      return matchesCategory && matchesBrand;
     });
 
     list = [...list].sort((a, b) => {
